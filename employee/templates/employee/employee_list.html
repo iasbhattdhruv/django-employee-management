@@ -1,0 +1,49 @@
+employee/templates/base.html
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="text-center dashboard-title mb-4" data-aos="fade-down">
+    Employee List
+</h2>
+
+<div class="text-end mb-3">
+    <a href="{% url 'create_employee' %}" class="btn btn-primary">
+        + Add Employee
+    </a>
+</div>
+
+<table class="table table-striped shadow" data-aos="fade-up">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Salary</th>
+            <th>Post</th>
+            <th>Experience</th>
+            <th>Join Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.age }}</td>
+            <td>₹ {{ emp.salary }}</td>
+            <td>{{ emp.post }}</td>
+            <td>{{ emp.experience }}</td>
+            <td>{{ emp.join_date }}</td>
+            <td>
+                <a href="{% url 'update_employee' emp.id %}" class="btn btn-sm btn-warning">Edit</a>
+                <a href="{% url 'delete_employee' emp.id %}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" class="text-center">No employees found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
